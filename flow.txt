@@ -8,32 +8,30 @@ Split into two paths: Sandwich vs No-Sandwich.
 A) Sandwich Path
 
 Balk check (queue length) (BalkOrNot1 → SandwichLineTooLong)
-If SandwichQueue length > tolerance ⇒ customer leaves (lost sandwich sale).
-Else ⇒ proceed.
+  If SandwichQueue length > tolerance ⇒ customer leaves (lost sandwich sale).
+  Else ⇒ proceed.
 Join sandwich queue (SandwichQueue)
-Wait for an available SandwichArtist.
+  Wait for an available SandwichArtist.
 Service: make sandwich (MakeASandwich; resource: SandwichArtists)
-Sandwich preparation time elapses.
+  Sandwich preparation time elapses.
 Pick up extras (SelectItems)
-Short delay for drinks/snacks.
+  Short delay for drinks/snacks.
 Choose checkout line (WhichLine)
-Route to shorter of CheckoutQueue1 / CheckoutQueue2.
+  Route to shorter of CheckoutQueue1 / CheckoutQueue2.
 Checkout queue & service
-CheckoutQueue1 → Checkout1 or CheckoutQueue2 → Checkout2 (resource: CheckoutClerks).
-Exit
-
-Successful payment ⇒ SuccessfullyServed (counted as Sandwich throughput).
+  CheckoutQueue1 → Checkout1 or CheckoutQueue2 → Checkout2 (resource: CheckoutClerks).
+Exit  
+  Successful payment ⇒ SuccessfullyServed (counted as Sandwich throughput).
 
 B) No-Sandwich Path
 Crowding/balk check (BalkOrNot2 / CrowdedOrNot)
-If café floor congested beyond threshold ⇒ customer leaves (lost non-sandwich sale).
-Else ⇒ proceed.
+  If café floor congested beyond threshold ⇒ customer leaves (lost non-sandwich sale).
+  Else ⇒ proceed.
 Pick up extras (SelectItems)
-Short delay for drinks/snacks.
+  Short delay for drinks/snacks.
 Choose checkout line (WhichLine)
-Route to shorter of CheckoutQueue1 / CheckoutQueue2.
+  Route to shorter of CheckoutQueue1 / CheckoutQueue2.
 Checkout queue & service
-CheckoutQueue1 → Checkout1 or CheckoutQueue2 → Checkout2 (resource: CheckoutClerks).
+  CheckoutQueue1 → Checkout1 or CheckoutQueue2 → Checkout2 (resource: CheckoutClerks).
 Exit
-
-Successful payment ⇒ SuccessfullyServed (counted as Non-Sandwich throughput).
+  Successful payment ⇒ SuccessfullyServed (counted as Non-Sandwich throughput).
